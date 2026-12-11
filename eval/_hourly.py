@@ -7,6 +7,7 @@ import pandas as pd
 import torch
 from scipy.spatial.distance import pdist
 
+from Encoder.trajectory_encoder.config import architecture
 from Encoder.trajectory_encoder.data import features
 from Encoder.trajectory_encoder.model import TrajectoryEncoder
 
@@ -40,9 +41,7 @@ class HourlyEncoder:
             raise ValueError(f"Invalid feature normalization in {checkpoint}")
         self.dimension = dimension
         self.device = device
-        architecture = settings["model"]
-        parameters = {k: architecture[k] for k in ("input_dim", "model_dim", "ffn_dim", "heads", "layers")}
-        self.model = TrajectoryEncoder(dimension, **parameters)
+        self.model = TrajectoryEncoder(dimension, **architecture(settings))
         self.model.load_state_dict(state["state_dict"], strict=True)
         self.model.to(device).eval().requires_grad_(False)
 

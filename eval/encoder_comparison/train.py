@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from Encoder.trajectory_encoder.config import model_settings
 from eval._training import read_training, sample_rank, train, training_statistics
 
 MONTHS = ("2025-03", "2025-04", "2025-05")
@@ -55,7 +56,7 @@ def main():
     for name in [args.run] if args.run else VARIANTS:
         group, dimension = VARIANTS[name]
         data = tracks if group == "pooled" else matched_month(tracks, group)
-        train(data, "WSSS", dimension, settings["model"], {},
+        train(data, "WSSS", dimension, model_settings(settings), {},
               args.output / name / "epoch_60.pt", tf32=True)
 
 

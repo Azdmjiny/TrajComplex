@@ -51,8 +51,8 @@ class Block(nn.Module):
 
 
 class TrajectoryEncoder(nn.Module):
-    def __init__(self, output_dim, input_dim=9, model_dim=256, ffn_dim=512,
-                 heads=4, layers=4, dropout=.35, mask_probability=.2):
+    def __init__(self, output_dim, *, input_dim, model_dim, ffn_dim, heads, layers,
+                 dropout, mask_probability):
         super().__init__()
         if model_dim % heads:
             raise ValueError("model_dim must be divisible by heads")

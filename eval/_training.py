@@ -9,13 +9,13 @@ from typing import NamedTuple
 import numpy as np
 import torch
 
+from Encoder.trajectory_encoder.config import TRAINED_MODEL
 from Encoder.trajectory_encoder.data import features
 from eval._hourly import FEATURE_ORDER
 from eval._training_model import TrajectoryEncoder, flat_snn
 
 SPLITS = {"train": "train", "validation": "val", "test": "test"}
-MODEL = dict(input_dim=9, model_dim=256, ffn_dim=512, heads=4, layers=4,
-             dropout=.35, mask_probability=.10)
+MODEL = dict(TRAINED_MODEL)
 
 
 class Track(NamedTuple):

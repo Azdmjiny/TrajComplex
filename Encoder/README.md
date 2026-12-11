@@ -31,6 +31,7 @@ Coordinates, timestamps, flight identity, quality filtering, and scene construct
 | Training source | WSSS arrivals, March–May 2025 |
 | Selected checkpoint epoch | 60 |
 | Dimensions and pooling | 16, sum |
+| Training-only settings | `dropout` 0.35, `mask_probability` 0.10; ignored at inference |
 | Sampling interval | 10 seconds; endpoint excluded |
 | Checkpoint SHA-256 | `c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5` |
 | Preprocessor ID | `cee1251c8b373994d009bcda89ee14811623849e762f858b0abe0bb7fbd5b8a5` |

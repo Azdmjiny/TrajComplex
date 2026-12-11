@@ -1,6 +1,7 @@
 """Check the bundled checkpoint and its reference inference output."""
 import numpy as np
 from trajectory_encoder.common import ROOT, file_hash, read_json
+from trajectory_encoder.config import model_settings
 from trajectory_encoder.inference import FrozenEncoder
 
 EXPECTED_CHECKPOINT_SHA256 = "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5"
@@ -21,6 +22,8 @@ def verify():
         raise RuntimeError("Preprocessing ID differs from the exported config")
     if encoder.settings["dimension"] != config["dimension"]:
         raise RuntimeError("Embedding dimension differs from the exported config")
+    if model_settings(encoder.settings) != config["model"]:
+        raise RuntimeError("Encoder model settings differ from the exported config")
     if any(p.requires_grad for p in encoder.model.parameters()) or encoder.model.training:
         raise RuntimeError("Inference model must be frozen and in evaluation mode")
     with np.load(ROOT / "encoder" / "example_input_output.npz", allow_pickle=False) as example:
