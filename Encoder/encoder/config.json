@@ -18,17 +18,19 @@
     "dropout": 0.35,
     "mask_probability": 0.1
   },
-  "checkpoint_sha256": "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5",
+  "checkpoint_sha256": "8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f",
   "preprocessor_id": "cee1251c8b373994d009bcda89ee14811623849e762f858b0abe0bb7fbd5b8a5",
   "training_data_sha256": "84031a6fdc8969ba02b0ad583d98567e14f5b0858f21bd19e856417e2263856f",
   "code_sha256": "fbe90dbe918bb8eb0e98ab5eb401e8ec4322a33a0874a1b04856333c65c027b9",
   "runner_sha256": "c4172c60924a85ef6095db229ac0feef6409563a3cb8da607aee569443f31825",
   "selection": {
-    "criterion": "Earliest checkpoint within 0.01 of the highest validation mean R2 and within 0.02 on each target",
+    "criterion": "Epoch 60 was selected from the fixed 90-epoch schedule by an external probe-R2 procedure: the earliest checkpoint within 0.01 of the highest validation mean R2 and within 0.02 on each target.",
+    "schedule_epochs": 90,
     "validation_targets": [
       "path_length_km",
       "total_turn_rad"
     ],
-    "test_used_for_selection": false
+    "test_used_for_selection": false,
+    "implementation": "external local runner; the selection script is not included in this repository"
   }
 }

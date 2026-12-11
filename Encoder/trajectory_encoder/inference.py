@@ -9,8 +9,9 @@ from .model import TrajectoryEncoder, pool
 
 class FrozenEncoder:
     def __init__(self, checkpoint, pooling="sum", device="cpu"):
-        state = torch.load(Path(checkpoint), map_location="cpu", weights_only=False)
+        state = torch.load(Path(checkpoint), map_location="cpu", weights_only=True)
         self.settings, self.preprocess = state["settings"], state["preprocess"]
+        self.epoch = state.get("epoch")
         self.device, self.pooling = torch.device(device), pooling
         self.model = TrajectoryEncoder(
             self.settings["dimension"], **architecture(self.settings),

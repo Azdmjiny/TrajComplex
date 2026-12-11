@@ -34,7 +34,7 @@ EXPERIMENT_CONFIG = json.loads(r'''
   },
   "encoder": {
     "checkpoint_epoch": 60,
-    "checkpoint_sha256": "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5",
+    "checkpoint_sha256": "8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f",
     "training_airport": "WSSS",
     "dimensions": 16,
     "pooling": "sum",
@@ -491,17 +491,6 @@ def encode_prepared_scenes(
     except ImportError as exc:
         raise RuntimeError("Encoding requires the repository dependencies, including PyTorch") from exc
 
-    state = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-    if int(state.get("epoch", -1)) != int(encoder_cfg["checkpoint_epoch"]):
-        raise ValueError("Checkpoint epoch does not match embedded experiment protocol")
-    settings = state.get("settings", {})
-    preprocess = state.get("preprocess", {})
-    if int(settings.get("dimension", -1)) != int(encoder_cfg["dimensions"]):
-        raise ValueError("Checkpoint embedding dimension does not match embedded experiment protocol")
-    if preprocess.get("airport") != encoder_cfg["training_airport"]:
-        raise ValueError("Checkpoint training airport does not match embedded experiment protocol")
-    if preprocess.get("preprocessor_id") != encoder_cfg["preprocessor_id"]:
-        raise ValueError("Checkpoint preprocessor ID does not match embedded experiment protocol")
     torch.set_num_threads(2)
     torch.manual_seed(43)
     torch.use_deterministic_algorithms(True)
@@ -512,10 +501,17 @@ def encode_prepared_scenes(
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is not available")
     encoder = FrozenEncoder(checkpoint_path, pooling="sum", device=device)
+    settings, preprocess = encoder.settings, encoder.preprocess
+    if encoder.epoch is None or int(encoder.epoch) != int(encoder_cfg["checkpoint_epoch"]):
+        raise ValueError("Checkpoint epoch does not match embedded experiment protocol")
+    if int(settings.get("dimension", -1)) != int(encoder_cfg["dimensions"]):
+        raise ValueError("Checkpoint embedding dimension does not match embedded experiment protocol")
+    if preprocess.get("airport") != encoder_cfg["training_airport"]:
+        raise ValueError("Checkpoint training airport does not match embedded experiment protocol")
+    if preprocess.get("preprocessor_id") != encoder_cfg["preprocessor_id"]:
+        raise ValueError("Checkpoint preprocessor ID does not match embedded experiment protocol")
     if encoder.model.training or any(parameter.requires_grad for parameter in encoder.model.parameters()):
         raise RuntimeError("Encoder must be frozen and in evaluation mode")
-    if encoder.preprocess["preprocessor_id"] != encoder_cfg["preprocessor_id"]:
-        raise ValueError("Loaded encoder preprocessing does not match the published model")
 
     output_dir.mkdir(parents=True)
     arrays = {}

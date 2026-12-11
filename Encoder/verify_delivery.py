@@ -4,7 +4,7 @@ from trajectory_encoder.common import ROOT, file_hash, read_json
 from trajectory_encoder.config import model_settings
 from trajectory_encoder.inference import FrozenEncoder
 
-EXPECTED_CHECKPOINT_SHA256 = "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5"
+EXPECTED_CHECKPOINT_SHA256 = "8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f"
 
 
 def verify():

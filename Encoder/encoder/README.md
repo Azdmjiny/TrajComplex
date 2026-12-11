@@ -7,6 +7,6 @@
 | `example_input_output.npz` | ENU trajectory and its expected pooled vector for delivery verification |
 | `ATSCC.txt` | License for the retained reference-code components |
 
-Checkpoint SHA-256: `c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5`.
+Checkpoint SHA-256: `8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f`.
 
 Run `python Encoder/verify_delivery.py` from the repository root to check the checkpoint hash, preprocessing ID, frozen inference mode, and saved example output.

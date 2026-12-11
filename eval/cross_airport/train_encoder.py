@@ -6,7 +6,9 @@ import csv
 import json
 from pathlib import Path
 
-from eval._training import MODEL, SPLITS, read_training, sample_rank, train
+from eval._training import (
+    COORDINATE_SCALE_M, MODEL, SPLITS, read_training, sample_rank, train,
+)
 
 TARGETS = {"train": 22386, "val": 2821, "test": 2730}
 
@@ -55,7 +57,7 @@ def main():
     airport = args.airport
     manifest = json.loads((args.source / "manifest.json").read_text(encoding="utf-8-sig"))
     origin = manifest["airports"][airport]
-    if manifest["sampling_interval_s"] != 1 or origin["rmax_m"] != 120000:
+    if manifest["sampling_interval_s"] != 1 or origin["rmax_m"] != COORDINATE_SCALE_M:
         raise ValueError("Expected 1 Hz coordinates scaled by 120,000 m")
     selected = select_trajectories(args.source / f"{airport}_INDEX.csv", airport,
                                    manifest["months_per_airport"][airport])

@@ -8,6 +8,7 @@ The bundle configuration, the evaluation training configuration, and the
 bundled checkpoint must stay identical, and the frozen inference model must
 remain numerically equivalent to the training model in evaluation mode.
 """
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -59,6 +60,15 @@ class ModelConfigTest(unittest.TestCase):
             InferenceEncoder(16)
         with self.assertRaises(TypeError):
             TrainingEncoder(16, input_dim=9, model_dim=256, ffn_dim=512, heads=4, layers=4)
+
+    def test_checkpoint_hash_matches_config(self):
+        digest = hashlib.sha256((BUNDLE / "encoder.pt").read_bytes()).hexdigest()
+        self.assertEqual(read_config()["checkpoint_sha256"], digest)
+
+    def test_frozen_encoder_exposes_checkpoint_epoch(self):
+        from Encoder.trajectory_encoder.inference import FrozenEncoder
+        encoder = FrozenEncoder(BUNDLE / "encoder.pt")
+        self.assertEqual(encoder.epoch, 60)
 
     def test_models_agree_in_eval_mode(self):
         state = read_checkpoint()

@@ -16,6 +16,8 @@ from eval._training_model import TrajectoryEncoder, flat_snn
 
 SPLITS = {"train": "train", "validation": "val", "test": "test"}
 MODEL = dict(TRAINED_MODEL)
+# The 1 Hz training archives store airport-centered ENU metres divided by this scale.
+COORDINATE_SCALE_M = 120000.0
 
 
 class Track(NamedTuple):
@@ -76,7 +78,7 @@ def read_training(path, airport, selected=None):
             if (any(len(row[axis]) != len(times) for axis in "xyz")
                     or not np.all(np.diff(times) == 1)):
                 raise ValueError(f"Expected contiguous 1 Hz positions for {sample}")
-            positions = np.column_stack([row[axis][::10] for axis in "xyz"]).astype(np.float64) * 120000
+            positions = np.column_stack([row[axis][::10] for axis in "xyz"]).astype(np.float64) * COORDINATE_SCALE_M
             if len(positions) < 30 or not np.isfinite(positions).all():
                 raise ValueError(f"Invalid training trajectory {sample}")
             tracks.append(Track(sample, month, split, features(positions), rdp_labels(positions)))

@@ -29,11 +29,11 @@ Coordinates, timestamps, flight identity, quality filtering, and scene construct
 | Setting | Value |
 |---|---|
 | Training source | WSSS arrivals, March–May 2025 |
-| Selected checkpoint epoch | 60 |
+| Selected checkpoint epoch | 60 (from a fixed 90-epoch schedule; external probe-R2 selection) |
 | Dimensions and pooling | 16, sum |
 | Training-only settings | `dropout` 0.35, `mask_probability` 0.10; ignored at inference |
 | Sampling interval | 10 seconds; endpoint excluded |
-| Checkpoint SHA-256 | `c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5` |
+| Checkpoint SHA-256 | `8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f` |
 | Preprocessor ID | `cee1251c8b373994d009bcda89ee14811623849e762f858b0abe0bb7fbd5b8a5` |
 
 The files under [`encoder/`](encoder/README.md) contain the checkpoint, its configuration, a known-input/known-output example, and the retained ATSCC license.
