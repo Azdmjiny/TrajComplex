@@ -15,12 +15,12 @@ data.
   deterministically from the original splits.
 The dimension and month variants encode the same 720 September 2026 Changi
 arrival scenes as the reference. Each model uses its saved training
-standardization, sum pooling, and the same ungated hourly $D$ estimator as the
-[cross-airport evaluation](../cross_airport/). The prepared scenes follow that
-evaluation's 25-point scene minimum; the encoder API's 30-point rule applies
-to the frozen encoder entry point, not to these hourly scene evaluations.
-Among scenes with finite
-$D$ for all six encoders, the reference's lower and upper quartiles define
+standardization, sum pooling, and the same ungated hourly $D$ estimator
+implemented in [`eval/_hourly.py`](../_hourly.py). The prepared scenes use a
+25-point scene minimum; the encoder API's 30-point rule applies to the frozen
+encoder entry point, not to these hourly scene evaluations.
+Among scenes with finite $D$ for all six encoders, the reference's lower and
+upper quartiles define
 the low and high groups. The comparison scores are percentile ranks within
 these same scenes. AUC measures agreement with the reference groups.
 
@@ -32,8 +32,7 @@ size.
 ## $D$ estimator configuration
 
 All six encoders are scored with the ungated estimator `raw_dimension` in
-[`eval/_hourly.py`](../_hourly.py), identical to the
-[cross-airport configuration](../cross_airport/README.md#d-estimator-configuration).
+[`eval/_hourly.py`](../_hourly.py).
 
 | Setting | Value |
 |---|---|
@@ -65,6 +64,5 @@ python -m eval.encoder_comparison.train --source data/WSSS_CLEANED.jsonl.gz --ba
 python -m eval.encoder_comparison.evaluate --prepared data/prepared/WSSS --baseline Encoder/encoder/encoder.pt --variants artifacts/changi-variants --output eval/results/encoder_comparison
 ```
 
-The prepared input has the same format as the Changi directory in the
-cross-airport evaluation. Training archives, prepared scenes, and generated
-checkpoints and outputs are supplied or written separately.
+Training archives, prepared scenes, and generated checkpoints and outputs are
+supplied or written separately.

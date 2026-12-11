@@ -1,4 +1,4 @@
-"""Shared encoding and ungated D for the two hourly arrival evaluations."""
+"""Shared encoding and ungated D for the hourly encoder-comparison evaluation."""
 
 from pathlib import Path
 
@@ -134,13 +134,10 @@ def read_hour(directory, row):
     return xyz.astype(np.float64), offsets
 
 
-def score_month(directory, plan, encoder, enu_transform=None):
+def score_month(directory, plan, encoder):
     rows = []
     for row in plan.itertuples(index=False):
         xyz, offsets = read_hour(directory, row)
-        if enu_transform is not None:
-            rotation, shift = enu_transform
-            xyz = xyz @ rotation + shift
         tracks = [xyz[a:b] for a, b in zip(offsets[:-1], offsets[1:])]
         rows.append(dict(airport=row.airport, hour_utc=row.hour_utc, hour_local=row.hour_local,
                          N=len(tracks), **raw_dimension(encoder.encode(tracks))))

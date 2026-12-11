@@ -10,7 +10,6 @@ This repository provides a frozen trajectory encoder, a scene-level empirical co
 | `complexity/` | Pairwise correlation-sum and finite-scale slope estimator |
 | `eval/traffic-volume/` | Changi sample-size sensitivity experiment and hourly embedding cache |
 | `eval/baseline_comparison/` | Hourly indicator profiles and reproducible paper table (current fourth experiment) |
-| `eval/cross_airport/` | Earlier four-airport comparison and airport-specific encoder training |
 | `eval/encoder_comparison/` | Comparison of encoder dimensions and training periods on common scenes |
 | `eval/trajectory_injection/` | Holding and vectoring trajectory-intervention experiment |
 | `eval/_hourly.py` | Shared hourly scene loading, encoding, and dimension calculation |
@@ -84,12 +83,12 @@ python eval/traffic-volume/run_experiment.py \
   --output eval/results/traffic-volume/reproduction
 ```
 
-The other evaluations require prepared trajectory scenes and/or training archives that are not distributed in this repository. Their experiment READMEs specify input formats, selection rules, commands, and output files.
+The baseline comparison, encoder comparison, and holding/vectoring evaluations require prepared trajectory scenes and/or training archives that are not distributed in this repository. Their experiment READMEs specify input formats, selection rules, commands, and output files.
 
 | Evaluation | Inputs and instructions |
 |---|---|
 | Changi sample-size sensitivity | The embedding cache is included. For preparation and re-encoding from the authorized archive, see [`eval/traffic-volume/README.md`](eval/traffic-volume/README.md). |
-| Cross-airport comparison | Prepared hourly scenes for WSSS, RJTT, WMKK, and RKSI, plus three non-WSSS checkpoints. See [`eval/cross_airport/README.md`](eval/cross_airport/README.md). |
+| Hourly baseline comparison | Requires prepared WSSS hourly scenes; the bundled checkpoint is accepted. See [`eval/baseline_comparison/README.md`](eval/baseline_comparison/README.md). |
 | Encoder comparison | WSSS training archive and prepared common scenes; training requires BF16-capable CUDA. See [`eval/encoder_comparison/README.md`](eval/encoder_comparison/README.md). |
 | Holding and Vectoring | 720 prepared WSSS arrival-only hourly scene archives. See [`eval/trajectory_injection/README.md`](eval/trajectory_injection/README.md). |
 

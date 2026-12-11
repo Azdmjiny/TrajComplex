@@ -16,7 +16,10 @@ from scipy.ndimage import uniform_filter1d
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-EXPECTED_CHECKPOINT_SHA = "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5"
+EXPECTED_CHECKPOINT_SHAS = {
+    "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5": "original epoch-60 file",
+    "8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f": "metadata-corrected re-export of the same tensors",
+}
 CONFIG = dict(normalize=False, n_radii=64, min_samples=15, min_fit_points=8,
               min_pairs=10, correlation_bounds=(0.02, 0.30),
               min_radius_ratio=2.0, min_r_squared=0.90, max_pairs=5_000_000)
@@ -112,8 +115,8 @@ def compute(data, checkpoint, limit):
             raise
         # Older macOS checkouts retained the directory's capitalized spelling.
         from Complexity.calculator import ComplexityConfig, estimate_complexity
-    if sha(checkpoint) != EXPECTED_CHECKPOINT_SHA:
-        raise ValueError("Checkpoint differs from the published experiment; supply the original epoch-60 checkpoint")
+    if sha(checkpoint) not in EXPECTED_CHECKPOINT_SHAS:
+        raise ValueError("Checkpoint differs from the published experiment; supply the bundled or original epoch-60 checkpoint")
     mapping_path = data / "WSSS_arrival_flight_hours.csv"
     mapping = pd.read_csv(mapping_path, keep_default_na=False)
     mapping = mapping.loc[(mapping.airport == "WSSS") & (mapping.traffic_label == "arrival")]

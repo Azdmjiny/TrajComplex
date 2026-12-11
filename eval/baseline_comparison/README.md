@@ -1,6 +1,6 @@
 # Hourly baseline comparison
 
-Descriptive comparison of WSSS arrival scenes using aircraft count, simultaneous pairwise horizontal distance (median and P05), 2-D path length, cumulative turning angle, and the embedding-cloud descriptor D. This replaces the paper's cross-airport experiment; the existing cross-airport code remains available as a separate legacy evaluation.
+Descriptive comparison of WSSS arrival scenes using aircraft count, simultaneous pairwise horizontal distance (median and P05), 2-D path length, cumulative turning angle, and the embedding-cloud descriptor D. This is the paper's fourth experiment.
 
 This directory contains code and documentation only. Raw data, model checkpoints and generated results are not distributed with this experiment.
 
@@ -15,7 +15,7 @@ python eval/baseline_comparison/run_experiment.py \
   --output eval/results/baseline_comparison
 ```
 
-Use the original checkpoint with SHA256 `c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5`. The currently bundled encoder may differ; the runner refuses to silently substitute it. `--limit-scenes N` is available for smoke tests. Install the repository dependencies first. Output directories must not already exist.
+Use the bundled `Encoder/encoder/encoder.pt` (SHA256 `8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f`). The original epoch-60 file (`c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5`) is also accepted; both contain the same tensors, and the bundled file only corrects the selection metadata. `--limit-scenes N` is available for smoke tests. Install the repository dependencies first. Output directories must not already exist.
 
 The runner writes `hourly_metrics.csv`, `metric_profiles.csv`, `table.tex` and `manifest.json`. The table divides common-valid hours into low/middle/high D tertiles and reports median [Q1, Q3], with equal weight per hour. Generated results belong under the Git-ignored `eval/results/` directory.
 
