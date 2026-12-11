@@ -9,7 +9,8 @@ This repository provides a frozen trajectory encoder, a scene-level empirical co
 | `Encoder/` | Frozen WSSS encoder, inference implementation, model configuration, and a known-input example |
 | `complexity/` | Pairwise correlation-sum and finite-scale slope estimator |
 | `eval/traffic-volume/` | Changi sample-size sensitivity experiment and hourly embedding cache |
-| `eval/cross_airport/` | Four-airport hourly comparison and airport-specific encoder training |
+| `eval/baseline_comparison/` | Hourly indicator profiles and reproducible paper table (current fourth experiment) |
+| `eval/cross_airport/` | Earlier four-airport comparison and airport-specific encoder training |
 | `eval/encoder_comparison/` | Comparison of encoder dimensions and training periods on common scenes |
 | `eval/trajectory_injection/` | Holding and vectoring trajectory-intervention experiment |
 | `eval/_hourly.py` | Shared hourly scene loading, encoding, and dimension calculation |
