@@ -12,3 +12,7 @@ htmlcov/
 build/
 dist/
 /eval/results/
+# Local baseline result copies; experiment code remains tracked.
+/eval/baseline_comparison/published/
+/eval/baseline_comparison/results/
+/eval/baseline_comparison/results_v2/
