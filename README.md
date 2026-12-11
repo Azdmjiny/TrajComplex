@@ -42,6 +42,8 @@ python -m pip install -r requirements.txt
 
 Training the comparison encoders requires a BF16-capable CUDA GPU. The CPU option is available for inference where noted in the experiment documentation.
 
+The bundled checkpoint was produced with Python 3.14.5, PyTorch 2.14.0+cu130, NumPy 2.5.3, and CUDA 13.0. `requirements.txt` targets the documented inference environment (Python 3.12, PyTorch 2.7.1, NumPy 2.2.6). The delivery check compares the saved example output with tolerance, not bit for bit; the build environment is recorded in the checkpoint's `settings.runtime_difference`.
+
 ## Encode a scene and estimate its descriptor
 
 The bundled WSSS encoder maps an eligible trajectory to a 16-dimensional vector using temporal sum pooling. Inputs are local ENU coordinates in metres sampled every 10 seconds and must contain at least 30 finite points. Coordinate conversion, resampling, trajectory selection, and assignment to an hourly scene are upstream steps.
