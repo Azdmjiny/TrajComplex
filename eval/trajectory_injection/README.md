@@ -1,6 +1,6 @@
 # Trajectory Injection Evaluation
 
-Unified Holding and Vectoring injection experiment for the full WSSS arrival-only archive (720 hourly scenes). Both modes use the fixed epoch-60 Encoder and the same gated correlation-dimension configuration, listed below. This configuration differs from the ungated estimator used in the other three evaluations. Holding uses the midpoint anchor with **no minimum distance cutoff** from WSSS ARP; Vectoring retains the calibrated 600-second, 61-point, 15 km offset segment.
+Unified Holding and Vectoring injection experiment for the full WSSS arrival-only archive (720 hourly scenes). Both modes use the fixed epoch-60 Encoder and the same gated correlation-dimension configuration, listed below. This configuration matches the gated thresholds used in the hourly baseline comparison and differs from the ungated estimator used in the sample-size and encoder-comparison evaluations. Holding uses the midpoint anchor with **no minimum distance cutoff** from WSSS ARP; Vectoring retains the calibrated 600-second, 61-point, 15 km offset segment.
 
 ## Run
 

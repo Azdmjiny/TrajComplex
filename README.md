@@ -65,7 +65,7 @@ The evaluations fix their own estimator settings, which do not depend on these d
 | Evaluation | Estimator | Fit scales | Quality gates |
 |---|---|---|---|
 | Changi sample-size sensitivity | Ungated, fixed shared radius grid | All $0 < C(r) < 1$ | None |
-| Cross-airport comparison | Ungated, per-scene radius grid | All $0 < C(r) < 1$ | None |
+| Hourly baseline comparison | Gated `complexity` configuration, per-scene radius grid | $0.02 \le C(r) \le 0.30$ | ≥15 embeddings, ≥8 scales, $R^2 \ge 0.90$ |
 | Encoder comparison | Ungated, per-scene radius grid | All $0 < C(r) < 1$ | None |
 | Holding and Vectoring | Gated `complexity` configuration, baseline radius grid | $0.02 \le C(r) \le 0.30$ | ≥15 embeddings, ≥8 scales, $R^2 \ge 0.90$ |
 
