@@ -12,7 +12,6 @@ Rebuild the paper table without raw data or model inference:
 python eval/baseline_comparison/run_experiment.py \
   --hourly eval/baseline_comparison/published/hourly_metrics.csv \
   --output eval/results/baseline_comparison
-python -m unittest discover -s eval/baseline_comparison -p 'test_*.py' -v
 ```
 
 ## Definitions
