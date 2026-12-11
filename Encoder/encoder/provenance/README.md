@@ -1,7 +1,8 @@
 # Checkpoint selection provenance
 
-These files record how the bundled epoch-60 checkpoint was selected. They were
-produced by the original training and selection run and are included unchanged.
+These files record how the bundled epoch-60 checkpoint was selected. They are
+publication copies of the original training and selection records; local
+absolute paths and one internal run-control field were removed as noted below.
 
 | File | Purpose |
 |---|---|
@@ -9,8 +10,17 @@ produced by the original training and selection run and are included unchanged.
 | `selection.json` | Validation scores for the three checkpoints and the resulting choice (epoch 60). |
 | `training-provenance.json` | Training/replay record, including data and code hashes and the original run environment. |
 
-`selection.json` records `protocol_sha256 = c874e8f1…f4a55`, which matches the
-included `protocol.json` byte for byte.
+`selection.json` records `protocol_sha256 = 9761aac…85720`, which matches the
+included `protocol.json`.
+
+## Publication edits
+
+- `protocol.json`: removed an internal run-control flag for the original
+  experiment. It does not affect the selection rule or scores.
+- `training-provenance.json`: local absolute paths replaced with
+  `<workspace>/...`; the referenced files and hashes are unchanged.
+- `selection.json`: `protocol_sha256` updated to the hash of the edited
+  `protocol.json`. Scores and the chosen epoch are unchanged.
 
 ## Checkpoint hash note
 
@@ -27,6 +37,3 @@ changed.
 `settings.checkpoint_selection` value (`fixed epoch90; not selected by loss`).
 That value describes the fixed 90-epoch training schedule; the final epoch-60
 choice is documented by `selection.json`.
-
-Absolute paths in `training-provenance.json` refer to the machine that produced
-the original run and are retained verbatim.

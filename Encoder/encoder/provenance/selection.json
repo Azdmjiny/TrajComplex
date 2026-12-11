@@ -47,6 +47,6 @@
   },
   "criterion": "Earliest within .01 of highest validation mean R2 and within .02 on each target of that checkpoint",
   "test_used": false,
-  "protocol_sha256": "c874e8f19eee31f20a30066be117348e1c9779c171ab5d897bdbc6bee15f4a55",
+  "protocol_sha256": "9761aacaa3486bb4dcac34007a1c2f7e7836c44ca4e768390026203b24385720",
   "targets_sha256": "914da8cc01fdc8d88b8d87cd2bfbe8b67185f4964355edc1bac8db73aa13f4ce"
 }

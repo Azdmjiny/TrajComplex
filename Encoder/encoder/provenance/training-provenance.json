@@ -1,5 +1,5 @@
 {
-  "original_resume_path": "C:\\Users\\HP\\Documents\\ChatGPT\\UVA World Model\\deliverables\\wsss-encoder-3month-10s-fixed90\\run\\epoch009-before-resume.pt",
+  "original_resume_path": "<workspace>/deliverables/wsss-encoder-3month-10s-fixed90/run/epoch009-before-resume.pt",
   "original_resume_sha256": "99d7421e67503756f99b531c2fd56be314a46b92d508db0e26b92f0854913a9e",
   "original_resume_epoch": 9,
   "initial_training_epochs_inherited": 9,
@@ -114,7 +114,7 @@
   "modification": "Replay the original epoch-9 state through epoch 60; use the original completed epoch-90 checkpoint after settings and validation-loss checks.",
   "original_epoch90_reused": true,
   "test_used_for_training": false,
-  "epoch90_source_checkpoint": "C:\\Users\\HP\\Documents\\ChatGPT\\UVA World Model\\deliverables\\wsss-encoder-3month-10s-fixed90\\encoder\\encoder.pt",
+  "epoch90_source_checkpoint": "<workspace>/deliverables/wsss-encoder-3month-10s-fixed90/encoder/encoder.pt",
   "epoch90_source_sha256": "bcfe28e6caf4deaf1adb8cda7d3e6a553a512be172e301d471d329e4f5ff4819",
   "replay_vs_original_validation_loss": {
     "30": {

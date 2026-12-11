@@ -22,6 +22,5 @@
     "No flight-to-STAR assignment is present in this dataset, so STAR-normalized and Within-STAR scores are deferred.",
     "Holding-duration labels are not used in this round; they require a separate detector definition and quality check.",
     "Good linear readability supports these two geometric targets only; it does not establish full Encoder convergence or performance on all project tasks."
-  ],
-  "commit_or_push": false
+  ]
 }
