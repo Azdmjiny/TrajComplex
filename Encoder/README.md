@@ -36,7 +36,9 @@ Coordinates, timestamps, flight identity, quality filtering, and scene construct
 | Checkpoint SHA-256 | `8662569e0b976c0686df8bcee8ef2c2cbd0cfaf4fa446c61f6e675526b626a3f` |
 | Preprocessor ID | `cee1251c8b373994d009bcda89ee14811623849e762f858b0abe0bb7fbd5b8a5` |
 
-The files under [`encoder/`](encoder/README.md) contain the checkpoint, its configuration, a known-input/known-output example, and the retained ATSCC license.
+The files under [`encoder/`](encoder/README.md) contain the checkpoint, its configuration, a known-input/known-output example, the retained ATSCC license, and the selection provenance under [`encoder/provenance/`](encoder/provenance/README.md).
+
+The 30-point minimum is the training and API rule. Scene-level evaluations may prepare 25-point flight-hours and encode them through `eval/_hourly.py`; see [`eval/cross_airport/README.md`](../eval/cross_airport/README.md).
 
 The encoder is a representation component. Its output alone does not establish intervention validity, operational complexity, or controller workload.
 

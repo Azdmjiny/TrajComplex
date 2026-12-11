@@ -121,6 +121,9 @@ def read_hour(directory, row):
         xyz, offsets, times, ids = (data[key] for key in ("enu_m", "offsets", "time", "flight_ids"))
         if "traffic_label" in data and not np.all(data["traffic_label"] == "arrival"):
             raise ValueError(f"Non-arrival trajectory in {path}")
+    # Scene preparation keeps >=25-point flight-hours; the public FrozenEncoder
+    # API enforces the 30-point training minimum. Hourly evaluations follow the
+    # scene rule so D describes the prepared scene.
     if (xyz.shape != (len(times), 3) or offsets.shape != (len(ids) + 1,)
             or not np.issubdtype(offsets.dtype, np.integer) or offsets[0] != 0 or offsets[-1] != len(xyz)
             or len(np.unique(ids)) != len(ids) or not np.isfinite(xyz).all()

@@ -1,0 +1,27 @@
+{
+  "experiment": "WSSS Encoder checkpoint screen on raw trajectory geometry",
+  "question": "Do 30, 60, and 90 epoch embeddings differ in held-out linear readability of trajectory path length and accumulated turning?",
+  "data": "Same WSSS March-May 2025 10-second arrival dataset and fixed flight-level train/validation/test split used to train the encoder.",
+  "selection": "Validation only: choose the earliest epoch within 0.01 of the best mean validation R2 and within 0.02 R2 on each target of the best-mean epoch. Evaluate only that chosen epoch on test.",
+  "ridge_alpha": 1,
+  "pooling": "sum",
+  "mean_R2_tolerance": 0.01,
+  "single_target_tolerance": 0.02,
+  "targets": {
+    "path_length_km": "Sum of 3D Euclidean distances between consecutive 10-second ENU samples, divided by 1000.",
+    "total_turn_rad": "Sum of the angles in radians between consecutive nonzero 3D displacement vectors."
+  },
+  "model": "Separate Ridge regressions, alpha=1, intercept, train-fitted input and target standardization. Same settings for all checkpoints.",
+  "embedding": "16D token outputs, eval mode, BF16 inference, sum pooling over valid tokens, padding excluded, no trajectory-level L2 normalization.",
+  "comparison": "Fixed WSSS training seed 43, same run lineage, 10-second cadence, minimum 30 points, 300 m RDP, temperature 1.0, 10% input masking, batch size 16, same architecture and preprocessing; only checkpoint epoch changes.",
+  "diagnostics": "Report a train-only mean predictor and a token-count Ridge baseline; include embedding norm versus valid token count, effective rank, duplicates, finite values and repeated-inference equality.",
+  "missing_and_failures": "Use the existing prepared cohort and split unchanged. Preserve all finite target rows; stop on hash/config mismatch, nonfinite targets or embeddings, or ID misalignment. Do not impute failed predictions as zero.",
+  "run_budget_and_stop": "Reuse the existing complete E90 run, replay only through E60 to recover E30/E60, and perform one embedding export per candidate plus one final selected-checkpoint test export. Stop after the single validation selection and test confirmation.",
+  "limits": [
+    "Raw global geometry is not STAR-normalized and can reflect route mix as well as within-route complexity.",
+    "No flight-to-STAR assignment is present in this dataset, so STAR-normalized and Within-STAR scores are deferred.",
+    "Holding-duration labels are not used in this round; they require a separate detector definition and quality check.",
+    "Good linear readability supports these two geometric targets only; it does not establish full Encoder convergence or performance on all project tasks."
+  ],
+  "commit_or_push": false
+}

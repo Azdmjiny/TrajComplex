@@ -1,0 +1,52 @@
+{
+  "selected_epoch": 60,
+  "highest_mean_epoch": 60,
+  "eligible_epochs": [
+    60
+  ],
+  "validation": {
+    "30": {
+      "path_length_km": {
+        "R2": 0.10682577609607258,
+        "RMSE": 61.50051570997612,
+        "MAE": 49.80615962041178
+      },
+      "total_turn_rad": {
+        "R2": 0.22831166448563067,
+        "RMSE": 4.138666779224949,
+        "MAE": 2.5093160194583266
+      },
+      "mean_R2": 0.16756872029085162
+    },
+    "60": {
+      "path_length_km": {
+        "R2": 0.15585698210534193,
+        "RMSE": 59.78864117241413,
+        "MAE": 49.3212165931639
+      },
+      "total_turn_rad": {
+        "R2": 0.22891275185424198,
+        "RMSE": 4.137054609628007,
+        "MAE": 2.4826121209171492
+      },
+      "mean_R2": 0.19238486697979196
+    },
+    "90": {
+      "path_length_km": {
+        "R2": 0.12193037916901661,
+        "RMSE": 60.97827616167687,
+        "MAE": 49.22358790744956
+      },
+      "total_turn_rad": {
+        "R2": 0.15912075770792555,
+        "RMSE": 4.320224435908644,
+        "MAE": 2.570533141095284
+      },
+      "mean_R2": 0.14052556843847108
+    }
+  },
+  "criterion": "Earliest within .01 of highest validation mean R2 and within .02 on each target of that checkpoint",
+  "test_used": false,
+  "protocol_sha256": "c874e8f19eee31f20a30066be117348e1c9779c171ab5d897bdbc6bee15f4a55",
+  "targets_sha256": "914da8cc01fdc8d88b8d87cd2bfbe8b67185f4964355edc1bac8db73aa13f4ce"
+}

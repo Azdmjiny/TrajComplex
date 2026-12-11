@@ -43,6 +43,12 @@ This experiment uses the ungated estimator `raw_dimension` in
 | Quality gates | None: no minimum scene size, no $C(r)$ bounds, no $R^2$ threshold ($R^2$ is reported only) |
 | Undefined fits | Reported as missing (`status=unestimable`) and excluded from the airport summaries |
 
+The 25-point scene rule and the encoder API's 30-point rule serve different
+purposes. `FrozenEncoder` enforces the minimum used to train the checkpoint;
+the model itself accepts shorter sequences, and the hourly evaluator follows
+the scene rule so $D$ describes the prepared scene. In the September 2026
+WMKK preparation, 669 of 17,080 flight-hours (3.9%) are 25–29 points.
+
 ## Code
 
 `run_complexity.py` computes hourly $D$ and the airport-specific median and

@@ -16,7 +16,10 @@ data.
 The dimension and month variants encode the same 720 September 2026 Changi
 arrival scenes as the reference. Each model uses its saved training
 standardization, sum pooling, and the same ungated hourly $D$ estimator as the
-[cross-airport evaluation](../cross_airport/). Among scenes with finite
+[cross-airport evaluation](../cross_airport/). The prepared scenes follow that
+evaluation's 25-point scene minimum; the encoder API's 30-point rule applies
+to the frozen encoder entry point, not to these hourly scene evaluations.
+Among scenes with finite
 $D$ for all six encoders, the reference's lower and upper quartiles define
 the low and high groups. The comparison scores are percentile ranks within
 these same scenes. AUC measures agreement with the reference groups.

@@ -31,6 +31,7 @@
       "total_turn_rad"
     ],
     "test_used_for_selection": false,
-    "implementation": "external local runner; the selection script is not included in this repository"
+    "implementation": "protocol and results included under provenance/; the selection runner itself is external",
+    "provenance": "provenance/"
   }
 }

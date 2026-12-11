@@ -1,0 +1,136 @@
+{
+  "original_resume_path": "C:\\Users\\HP\\Documents\\ChatGPT\\UVA World Model\\deliverables\\wsss-encoder-3month-10s-fixed90\\run\\epoch009-before-resume.pt",
+  "original_resume_sha256": "99d7421e67503756f99b531c2fd56be314a46b92d508db0e26b92f0854913a9e",
+  "original_resume_epoch": 9,
+  "initial_training_epochs_inherited": 9,
+  "comparison_epochs": [
+    30,
+    60,
+    90
+  ],
+  "epoch_definition": "one full pass through train split",
+  "settings": {
+    "run_id": "WSSS_2025_03_to_05_10s_fixed90_seed43",
+    "dimension": 16,
+    "epsilon_m": 300.0,
+    "temperature": 1.0,
+    "seed": 43,
+    "batch_size": 16,
+    "amp": "bf16",
+    "epochs": 90,
+    "pooling": "sum",
+    "model": {
+      "input_dim": 9,
+      "model_dim": 256,
+      "ffn_dim": 512,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.35,
+      "mask_probability": 0.1
+    },
+    "training": {
+      "epochs": 90,
+      "learning_rate": 1e-05,
+      "weight_decay": 1e-05,
+      "temperatures": [
+        1.0
+      ],
+      "seeds": [
+        43
+      ],
+      "dimensions": [
+        16
+      ],
+      "batch_candidates": [
+        16
+      ],
+      "amp": "bf16",
+      "gradient_clip": 1.0,
+      "loss_chunk_size": 512,
+      "full_loss_token_limit": 7000,
+      "cpu_threads_per_worker": 2,
+      "max_parallel_training_workers": 1
+    },
+    "code_sha256": "fbe90dbe918bb8eb0e98ab5eb401e8ec4322a33a0874a1b04856333c65c027b9",
+    "runner_sha256": "c4172c60924a85ef6095db229ac0feef6409563a3cb8da607aee569443f31825",
+    "data_sha256": "84031a6fdc8969ba02b0ad583d98567e14f5b0858f21bd19e856417e2263856f",
+    "preprocessor_id": "cee1251c8b373994d009bcda89ee14811623849e762f858b0abe0bb7fbd5b8a5",
+    "checkpoint_selection": "fixed epoch90; not selected by loss",
+    "from_scratch": true,
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3",
+    "python": "3.14.5",
+    "cuda": "13.0",
+    "sample_interval_s": 10,
+    "include_endpoint": false,
+    "test_used_for_training_or_selection": false,
+    "source_revision": "local fixed90 runner adapted for WSSS",
+    "adapter_sha256": "cd0f2143044cc0ea208fdc7d6d823b7b05db09f0f371d53229bae49a57f64f47",
+    "runtime_difference": "Reference used torch 2.7.1+cu128 / numpy 2.2.6; not a bitwise reproduction."
+  },
+  "comparison_runner_sha256": "8f76f5e6eb2ee3a56939b648f8cf07b1639990cad61ee3594f8131530d69cc03",
+  "original_data_audit": {
+    "splits": {
+      "train": 22386,
+      "val": 2821,
+      "test": 2730
+    },
+    "source_rows": 27937,
+    "raw_arrival_matched": 27937,
+    "eligible_month_counts": {
+      "2025-03": 12492,
+      "2025-04": 9836,
+      "2025-05": 5609
+    },
+    "excluded_under_30": {},
+    "train_tokens": 2439184,
+    "total_tokens": 3040562,
+    "observed_tokens": 379186,
+    "cross_split_near_signatures": 0,
+    "cross_split_time_overlaps": 0,
+    "arrays_sha256": "fee32edce34a285ca3279edbb1e3aec50e14aee7c0ec94a664d728cd6f2cb7d0",
+    "fingerprint": "84031a6fdc8969ba02b0ad583d98567e14f5b0858f21bd19e856417e2263856f",
+    "source_hashes": {
+      "manifest.json": "d82f5379c54353d876675578f66b27d320ba658af0daefe5230330542b14fbe0",
+      "opensky_2025-03_WSSS_arrivals.jsonl.gz": "47b5c16a710a247c70052fb14d34a7092a6f46b10035c632d2befe0f55b8b981",
+      "opensky_2025-04_WSSS_arrivals.jsonl.gz": "702cd13060ccff06b4155c914a80bd64af2d14fc4182c2eebc66828309e25637",
+      "opensky_2025-05_WSSS_arrivals.jsonl.gz": "126e81c1a9d45fd9fa32c7432ba7a48f924f2c31dd81c6a3a8245b49b9c37dfe",
+      "quality_summary.csv": "aedeb4fa5bc9267ba57c178d508fe03c1e76cfeda09b9f95c4848e3c9cd8cd11",
+      "README.md": "2bfa5533a290f79b70bc1be44865fde420cc15e1a78642d38f8f7f5ae63d9e9b",
+      "WSSS_CLEANED.jsonl.gz": "f52fc7492bc9607f686ea9d428e432392b95b79e45e1c3c79b061d16bed79b09",
+      "WSSS_INDEX.csv": "2ca859efaa832a2e19d4268751be9299f16b2dcc373090936797e6fd12a1a41d"
+    },
+    "adapter_sha256": "cd0f2143044cc0ea208fdc7d6d823b7b05db09f0f371d53229bae49a57f64f47"
+  },
+  "restored": [
+    "weights",
+    "optimizer",
+    "torch_rng",
+    "cuda_rng",
+    "python_rng",
+    "numpy_rng"
+  ],
+  "modification": "Replay the original epoch-9 state through epoch 60; use the original completed epoch-90 checkpoint after settings and validation-loss checks.",
+  "original_epoch90_reused": true,
+  "test_used_for_training": false,
+  "epoch90_source_checkpoint": "C:\\Users\\HP\\Documents\\ChatGPT\\UVA World Model\\deliverables\\wsss-encoder-3month-10s-fixed90\\encoder\\encoder.pt",
+  "epoch90_source_sha256": "bcfe28e6caf4deaf1adb8cda7d3e6a553a512be172e301d471d329e4f5ff4819",
+  "replay_vs_original_validation_loss": {
+    "30": {
+      "original_validation_loss": 4.043577229781607,
+      "replay_validation_loss": 4.043574869508219,
+      "absolute_delta": 2.3602733882910343e-06
+    },
+    "60": {
+      "original_validation_loss": 4.026819391309422,
+      "replay_validation_loss": 4.026820732216288,
+      "absolute_delta": 1.3409068664316237e-06
+    }
+  },
+  "comparison_checkpoints": {
+    "30": "ebe0dc02731444335399d1a2d7b6bcdcc4bd0c391ecf8a58b325b034a10f3799",
+    "60": "c0d98e6cde14baf99d28b7d336c282eb245f1ce485c248c32a58fd9ccf5358e5",
+    "90": "f601ea7f68c2e2ca43c2ab90a3f8b517188c607b5ca6ed806d6d0baa565306e4"
+  }
+}
