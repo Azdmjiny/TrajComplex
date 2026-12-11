@@ -15,7 +15,6 @@ This repository provides a frozen trajectory encoder, a scene-level empirical co
 | `eval/trajectory_injection/` | Holding and vectoring trajectory-intervention experiment |
 | `eval/_hourly.py` | Shared hourly scene loading, encoding, and dimension calculation |
 | `eval/_training.py`, `eval/_training_model.py` | Shared training data and model code |
-| `tests/` | Shared model-configuration checks and encoder/eval model equivalence |
 | `encode_scene.py` | Encode trajectory files from one scene |
 | `requirements.txt` | Python dependencies used by the repository |
 

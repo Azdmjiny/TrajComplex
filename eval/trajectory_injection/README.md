@@ -8,7 +8,6 @@ From the repository root, place the 720 WSSS hourly archives under `data/WSSS/ho
 
 ```bash
 python eval/trajectory_injection/run_experiment.py --output eval/results/wsss-injection
-python -m unittest eval/trajectory_injection/test_holding.py
 ```
 
 The output directory must not already exist. Use `--limit-scenes N` only for a smoke test. The runner requires exactly 720 `.npz` archives and verifies checkpoint/preprocessor hashes before processing. Trajectory archives are external inputs; the matching checkpoint is included at `Encoder/encoder/encoder.pt`.
